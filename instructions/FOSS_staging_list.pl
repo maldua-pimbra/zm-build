@@ -24,7 +24,7 @@
    },
    {
       "dir"         => "junixsocket/junixsocket-native",
-      "mvn_targets" => ["package"],
+      "mvn_targets" => [ "package", "test" ],
       "stage_cmd"   => sub {
          SysExec("mkdir -p $CFG{BUILD_DIR}/junixsocket/junixsocket-native/build");
          SysExec("cp -f target/nar/junixsocket-native-*/lib/*/jni/libjunixsocket-native-*.so $CFG{BUILD_DIR}/junixsocket/junixsocket-native/build/");
@@ -66,7 +66,7 @@
    },
    {
       "dir"         => "zm-ssdb-ephemeral-store",
-      "ant_targets" => ["publish-local"],
+      "ant_targets" => [ "publish-local", "test" ],
       "stage_cmd"   => sub {
          SysExec("mkdir -p $CFG{BUILD_DIR}/zm-ssdb-ephemeral-store/build/dist");
          SysExec("cp -f build/zm-ssdb-ephemeral-store*.jar $CFG{BUILD_DIR}/zm-ssdb-ephemeral-store/build/dist");
