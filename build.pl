@@ -552,8 +552,12 @@ sub Build($)
                         if ( my $targets = $build_info->{ $tool . "_targets" } )    #Known values are: ant_targets, mvn_targets, make_targets
                         {
                            # New code-block
-                           if ( $tool eq 'ant' && defined $ENV{ENV_ANT_TARGETS} ) {
-                               $targets = [ split /,/, $ENV{ENV_ANT_TARGETS} ];
+                           if ($tool eq 'ant' && defined $ENV{ENV_ANT_TARGETS} && grep { $_ eq 'test' } @$targets) {
+                               # Add the test target to the existing targets array.
+                               # Using a hash to avoid duplicates in case 'test' is already present.
+                               my %unique_targets = map { $_ => 1 } @$targets;
+                               $unique_targets{'test'} = 1;
+                               $targets = [ keys %unique_targets ];
                            }
                            eval { SysExec( $tool, "clean" ) if ( !$ENV{ENV_SKIP_CLEAN_FLAG} ); };
 
