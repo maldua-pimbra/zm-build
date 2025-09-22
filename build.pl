@@ -551,6 +551,10 @@ sub Build($)
                      {
                         if ( my $targets = $build_info->{ $tool . "_targets" } )    #Known values are: ant_targets, mvn_targets, make_targets
                         {
+                           # New code-block
+                           if ( $tool eq 'ant' && defined $ENV{ENV_ANT_TARGETS} ) {
+                               $targets = [ split /,/, $ENV{ENV_ANT_TARGETS} ];
+                           }
                            eval { SysExec( $tool, "clean" ) if ( !$ENV{ENV_SKIP_CLEAN_FLAG} ); };
 
                            SysExec( $tool, @{ $tool_attributes->{$tool} || [] }, @$targets );
