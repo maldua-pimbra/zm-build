@@ -490,7 +490,6 @@ sub Build($)
          "-Dzimbra.buildinfo.date=$CFG{BUILD_TS}",
          "-Dzimbra.buildinfo.host=$CFG{BUILD_HOSTNAME}",
          "-Dzimbra.buildinfo.buildnum=$CFG{BUILD_NO}",
-         "-Dignore.junit.failure=true",
       ],
       make => [
          "debug=$CFG{BUILD_DEBUG_FLAG}",
@@ -552,14 +551,6 @@ sub Build($)
                      {
                         if ( my $targets = $build_info->{ $tool . "_targets" } )    #Known values are: ant_targets, mvn_targets, make_targets
                         {
-                           # New code-block
-                           if ($tool eq 'ant' && defined $ENV{ENV_ANT_TARGETS} && grep { $_ eq 'test' } @$targets) {
-                               # Add the test target to the existing targets array.
-                               # Using a hash to avoid duplicates in case 'test' is already present.
-                               my %unique_targets = map { $_ => 1 } @$targets;
-                               $unique_targets{'test'} = 1;
-                               $targets = [ keys %unique_targets ];
-                           }
                            eval { SysExec( $tool, "clean" ) if ( !$ENV{ENV_SKIP_CLEAN_FLAG} ); };
 
                            SysExec( $tool, @{ $tool_attributes->{$tool} || [] }, @$targets );
