@@ -319,7 +319,7 @@
    },
    {
       "dir"         => "ical4j-0.9.16-patched",
-      "ant_targets" => ["clean-compile", "package"],
+      "ant_targets" => ["clean-compile", "package", "run-tests"],
       "stage_cmd"   => undef,
    },
    {
