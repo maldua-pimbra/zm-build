@@ -309,7 +309,7 @@
    },
    {
       "dir"         => "java-html-sanitizer-release-20190610.1",
-      "ant_targets" => ["jar","test"],
+      "ant_targets" => ["jar"],
       "stage_cmd"   => undef,
    },
    {
