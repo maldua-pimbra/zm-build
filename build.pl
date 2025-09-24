@@ -143,6 +143,7 @@ sub InitGlobalBuildVars()
          { name => "GIT_DEFAULT_REPO_NAME_SUFFIX", type => "=s",  hash_src => \%cmd_hash, default_sub => sub { return undef; }, },
          { name => "STOP_AFTER_CHECKOUT",        type => "!",   hash_src => \%cmd_hash, default_sub => sub { return 0; }, },
          { name => "ANT_OPTIONS",                type => "=s",  hash_src => \%cmd_hash, default_sub => sub { return undef; }, },
+         { name => "RUN_TESTS",                  type => "=s",  hash_src => \%cmd_hash, default_sub => sub { return 0; } },
          { name => "BUILD_HOSTNAME",             type => "=s",  hash_src => \%cmd_hash, default_sub => sub { return Net::Domain::hostfqdn; }, },
          { name => "BUILD_ARCH",                 type => "=s",  hash_src => \%cmd_hash, default_sub => sub { return GetBuildArch(); }, },
          { name => "PKG_OS_TAG",                 type => "=s",  hash_src => \%cmd_hash, default_sub => sub { return GetPkgOsTag(); }, },
@@ -549,12 +550,17 @@ sub Build($)
                   {
                      for my $tool (@$tool_seq)
                      {
-                        if ( my $targets = $build_info->{ $tool . "_targets" } )    #Known values are: ant_targets, mvn_targets, make_targets
-                        {
-                           eval { SysExec( $tool, "clean" ) if ( !$ENV{ENV_SKIP_CLEAN_FLAG} ); };
+			      if ( my $targets = $build_info->{ $tool . "_targets" } ) #Known values are: ant_targets, mvn_targets, make_targets
+			      {
+				      eval { SysExec( $tool, "clean" ) if ( !$ENV{ENV_SKIP_CLEAN_FLAG} ); };
+				      if ($CFG{RUN_TESTS} && $CFG{RUN_TESTS} =~ /^(1|true)$/i) {
+					      if ($build_info->{ $tool . "_test_targets" }) {
+						      push @$targets, @{ $build_info->{ $tool . "_test_targets" } };
+					      }
+				      }
+				      SysExec( $tool, @{ $tool_attributes->{$tool} || [] }, @$targets );
+			      }
 
-                           SysExec( $tool, @{ $tool_attributes->{$tool} || [] }, @$targets );
-                        }
                      }
                   }
 
