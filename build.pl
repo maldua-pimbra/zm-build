@@ -490,7 +490,6 @@ sub Build($)
          "-Dzimbra.buildinfo.date=$CFG{BUILD_TS}",
          "-Dzimbra.buildinfo.host=$CFG{BUILD_HOSTNAME}",
          "-Dzimbra.buildinfo.buildnum=$CFG{BUILD_NO}",
-         "-Dignore.junit.failure=true",
       ],
       make => [
          "debug=$CFG{BUILD_DEBUG_FLAG}",
