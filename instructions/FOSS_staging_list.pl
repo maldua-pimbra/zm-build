@@ -11,7 +11,7 @@
    },
    {
       "dir"         => "zm-mailbox/store",
-      "ant_targets" => ["publish-store-test"],
+      "ant_targets" => ["publish-store-test", "test"],
       "stage_cmd"   => undef,
    },
    {
